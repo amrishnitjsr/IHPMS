@@ -1,0 +1,169 @@
+/**
+ * Postman Collection for IHPMS API Testing
+ * Import this file into Postman to test all API endpoints
+ */
+
+{
+  "info": {
+    "name": "IHPMS API",
+    "description": "Integrated Hospital & Pharmacy Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register Staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. John Smith\",\n  \"phone\": \"9876543210\",\n  \"role\": \"Doctor\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"9876543210\",\n  \"password\": \"password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Stock Management",
+      "item": [
+        {
+          "name": "Add Stock Inward",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/stock-in",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"barcode\": \"MED123456\",\n  \"qtyReceived\": 100,\n  \"unitPrice\": 5.50,\n  \"mrName\": \"Mr. Sales Rep\",\n  \"invoiceNumber\": \"INV2025001\",\n  \"invoicePhotoUrl\": \"https://example.com/invoice.jpg\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Check Stock Levels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/check-stock"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medicine Issuance",
+      "item": [
+        {
+          "name": "Issue Medicine",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/issue-medicine",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"UHID\": \"UH2025001\",\n  \"medicineBarcode\": \"MED123456\",\n  \"quantity\": 10,\n  \"wardBoyId\": \"64abc123...\",\n  \"nurseId\": \"64def456...\",\n  \"prescriptionId\": \"64ghi789...\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delivery Verification",
+      "item": [
+        {
+          "name": "Verify Delivery with OTP",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/verify-delivery/:transactionId",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"otp\": \"1234\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

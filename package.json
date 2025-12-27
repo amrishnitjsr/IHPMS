@@ -1,0 +1,49 @@
+{
+  "name": "integrated-hospital-pharmacy-management-system",
+  "version": "1.0.0",
+  "description": "Secure Node.js Express Backend API for Integrated Hospital & Pharmacy Management System with JWT Authentication",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "create-admin": "node scripts/createAdmin.js",
+    "migrate-to-admin": "node scripts/migrateOwnerToAdmin.js",
+    "reset-admin-password": "node scripts/resetAdminPassword.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "hospital",
+    "pharmacy",
+    "management",
+    "mongodb",
+    "mongoose",
+    "healthcare",
+    "nodejs",
+    "express",
+    "jwt",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.0",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^7.0.12",
+    "twilio": "^5.11.1",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
